@@ -313,10 +313,10 @@ st.markdown("---")
 cols = st.columns(4)
 for i, (dist, idx) in enumerate(zip(distances, indices)):
     
-    # THE FIX: Strip the local PC path and build a safe Cloud path
+    # Force cross-platform slash parsing (Windows -> Linux)
     raw_path = image_paths[idx]
-    filename = os.path.basename(raw_path) # Extracts just the 'image_name.jpg'
-    img_path = os.path.join(DB_DIR, "raw", filename) # Glues it to the dynamic cloud folder
+    filename = raw_path.replace("\\", "/").split("/")[-1]
+    img_path = os.path.join(DB_DIR, "raw", filename)
     
     if st.session_state.active_seed == img_path:
         continue
@@ -324,5 +324,5 @@ for i, (dist, idx) in enumerate(zip(distances, indices)):
     col = cols[i % 4]
     with col:
         st.image(Image.open(img_path), use_container_width=True)
-        # UPGRADE: Grid button now uses the callback
+        # Grid button uses the callback
         st.button("🔍 View Details", key=f"grid_btn_{idx}_{i}", on_click=set_seed, args=(img_path,))
