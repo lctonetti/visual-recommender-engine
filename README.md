@@ -1,5 +1,5 @@
 # Mediterranean Outdoor Design Search and Recommendation Engine
-**A Computer Vision Approach to finding Inspiration**
+**A Computer Vision Approach to Finding Inspiration**
 
 **Author:** Leah Tonetti  
 
