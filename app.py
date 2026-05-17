@@ -312,7 +312,11 @@ else:
 st.markdown("---")
 cols = st.columns(4)
 for i, (dist, idx) in enumerate(zip(distances, indices)):
-    img_path = image_paths[idx]
+    
+    # THE FIX: Strip the local PC path and build a safe Cloud path
+    raw_path = image_paths[idx]
+    filename = os.path.basename(raw_path) # Extracts just the 'image_name.jpg'
+    img_path = os.path.join(DB_DIR, "raw", filename) # Glues it to the dynamic cloud folder
     
     if st.session_state.active_seed == img_path:
         continue
